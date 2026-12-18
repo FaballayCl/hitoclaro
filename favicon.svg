@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>.t{stroke:#2E6E66}.p{fill:#1E2328}@media (prefers-color-scheme: dark){.t{stroke:#74B8AD}.p{fill:#E6E9E7}}</style>
+  <path class="t" d="M32 7 L59 55 L5 55 Z" fill="none" stroke-width="6.5" stroke-linejoin="miter"/>
+  <circle class="p" cx="32" cy="39" r="6.5"/>
+</svg>

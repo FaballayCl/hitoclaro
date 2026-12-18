@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hito Claro: cada obligación de la RCA, con su página</title>
+<meta name="description" content="Hito Claro lee las resoluciones de calificación ambiental de proyectos mineros y entrega cada obligación con su plazo, su reporte, su evidencia y la página donde está escrita.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap">
+<style>
+:root {
+  --papel: #FBFCFB; --superficie: #FFFFFF; --grafito: #1E2328; --roca: #5B636B; --veta: #E3E5E2;
+  --cardenillo: #2E6E66; --cardenillo-tinte: #DCEBE8; --oxido: #9C3B2A; --ocre: #8A6A1F;
+  --marca: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cita: "Source Serif 4", Charter, "Sitka Text", Cambria, Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --papel: #121615; --superficie: #1B201F; --grafito: #E6E9E7; --roca: #A3ABA8; --veta: #2A302E;
+    --cardenillo: #74B8AD; --cardenillo-tinte: #1F3532; --oxido: #E3917F; --ocre: #D8B464; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { background: var(--papel); }
+body { margin: 0; background: var(--papel); color: var(--grafito); font-family: var(--texto);
+  font-size: 15px; line-height: 22px; -webkit-text-size-adjust: 100%; }
+a { color: var(--cardenillo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--cardenillo); outline-offset: 2px; }
+p { margin: 0 0 12px; }
+.hoja { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+/* Retícula de expediente: rótulo | cuerpo | margen de páginas */
+.folio { display: grid; grid-template-columns: 200px minmax(0, 640px) 120px; column-gap: 32px;
+  padding: 40px 0; border-top: 1px solid var(--veta); }
+.folio > h2 { margin: 0; font-family: var(--marca); font-stretch: 112%; font-weight: 700;
+  font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
+.folio > .cuerpo { grid-column: 2; }
+.margen { grid-column: 3; font-size: 13px; line-height: 18px; color: var(--roca); }
+.nota { font-size: 13px; line-height: 18px; color: var(--roca); }
+
+/* Cabecera */
+.cabecera { position: relative; padding: 32px 0 48px; overflow: hidden; }
+.logotipo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--grafito); width: max-content; }
+.logotipo svg { width: 24px; height: 24px; flex: none; }
+.logotipo span { font-family: var(--marca); font-weight: 760; font-stretch: 112%; font-size: 26px; line-height: 1;
+  letter-spacing: -0.02em; }
+.triangulo { stroke: var(--cardenillo); }
+.punto { fill: var(--grafito); }
+.red { position: absolute; right: 0; top: 0; width: 420px; height: 260px; }
+.red line { stroke: var(--veta); stroke-width: 1; }
+.red circle { fill: var(--roca); }
+.titular { position: relative; max-width: 760px; margin: 64px 0 16px; font-family: var(--marca); font-stretch: 112%;
+  font-weight: 760; font-size: 48px; line-height: 52px; letter-spacing: -0.02em; }
+.bajada { position: relative; max-width: 600px; font-size: 17px; line-height: 26px; color: var(--roca); margin: 0; }
+
+/* Listas de definición del expediente */
+.campos { margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); row-gap: 12px; column-gap: 16px; }
+.campos dt { color: var(--roca); }
+.campos dd { margin: 0; }
+
+/* Ficha anotada: la decisión propia */
+.ficha { position: relative; background: var(--superficie); border: 1px solid var(--veta); border-radius: 0 4px 4px 0;
+  border-left: 4px solid var(--oxido); padding: 24px 24px 24px 28px; }
+.ficha-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-bottom: 16px;
+  margin-bottom: 16px; border-bottom: 1px solid var(--veta); }
+.ficha-cab strong { font-weight: 600; }
+.fila { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; padding: 12px 0;
+  border-top: 1px solid var(--veta); }
+.ficha-cab + .fila { border-top: 0; padding-top: 0; }
+.fila > .rotulo { color: var(--roca); font-size: 13px; line-height: 22px; }
+.fila p { margin: 0; }
+blockquote, .literal { margin: 0; font-family: var(--cita); font-size: 17px; line-height: 26px; }
+.literal { font-size: 16px; line-height: 24px; }
+.marcado { background: var(--cardenillo-tinte); padding: 1px 3px; }
+.anotacion { margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--oxido); font-weight: 600; }
+.pag { display: block; font-family: var(--marca); font-stretch: 112%; font-weight: 700; font-size: 20px; line-height: 28px;
+  color: var(--cardenillo); }
+.pag-margen { position: sticky; top: 24px; }
+
+/* Cifras */
+.cifras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--veta); }
+.cifras div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--veta); }
+.cifras dt { order: 2; font-size: 13px; line-height: 18px; color: var(--roca); }
+.cifras dd { margin: 0 0 4px; font-family: var(--marca); font-stretch: 112%; font-weight: 600; font-size: 28px; line-height: 32px;
+  font-variant-numeric: tabular-nums; }
+.cifras div { display: flex; flex-direction: column; }
+.cifras dd { order: 1; }
+
+/* Pasos */
+.pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 32px minmax(0, 1fr); padding: 12px 0;
+  border-top: 1px solid var(--veta); }
+.pasos li::before { content: counter(paso); font-family: var(--marca); font-stretch: 112%; font-weight: 700; color: var(--roca);
+  font-variant-numeric: tabular-nums; }
+.pasos strong { font-weight: 600; }
+
+.estado { border-left: 4px dotted var(--ocre); padding-left: 16px; }
+.pie { padding: 24px 0 40px; border-top: 1px solid var(--veta); font-size: 13px; line-height: 18px; color: var(--roca); }
+
+@media (max-width: 900px) {
+  .folio { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .folio > .cuerpo, .margen { grid-column: 1; }
+  .red { opacity: .6; }
+}
+@media (max-width: 520px) {
+  .hoja { padding: 0 16px; }
+  .titular { font-size: 32px; line-height: 36px; margin-top: 40px; }
+  .red { display: none; }
+  .ficha { padding: 16px 16px 16px 18px; }
+  .fila, .campos { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .cifras { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+<header class="cabecera">
+  <svg class="red" viewBox="0 0 420 260" aria-hidden="true">
+    <line x1="60" y1="210" x2="190" y2="70"/><line x1="190" y1="70" x2="330" y2="150"/><line x1="330" y1="150" x2="60" y2="210"/>
+    <line x1="190" y1="70" x2="300" y2="20"/><line x1="300" y1="20" x2="330" y2="150"/><line x1="300" y1="20" x2="410" y2="90"/>
+    <line x1="410" y1="90" x2="330" y2="150"/><line x1="330" y1="150" x2="400" y2="240"/><line x1="410" y1="90" x2="400" y2="240"/>
+    <line x1="60" y1="210" x2="250" y2="250"/><line x1="250" y1="250" x2="330" y2="150"/><line x1="250" y1="250" x2="400" y2="240"/>
+    <circle cx="60" cy="210" r="2.5"/><circle cx="190" cy="70" r="2.5"/><circle cx="300" cy="20" r="2.5"/>
+    <circle cx="410" cy="90" r="2.5"/><circle cx="400" cy="240" r="2.5"/><circle cx="250" cy="250" r="2.5"/>
+    <circle cx="330" cy="150" r="2.5"/>
+  </svg>
+  <a class="logotipo" href="#inicio" id="inicio" aria-label="Hito Claro, inicio">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <path class="triangulo" d="M32 7 L59 55 L5 55 Z" fill="none" stroke-width="5.5" stroke-linejoin="miter"/>
+      <circle class="punto" cx="32" cy="39" r="5.5"/>
+    </svg>
+    <span>Hito Claro</span>
+  </a>
+  <h1 class="titular">Cada obligación de la RCA, con su plazo, su reporte, su evidencia y su página.</h1>
+  <p class="bajada">Para oficinas técnicas y encargados de cumplimiento ambiental de faenas mineras en Chile.</p>
+</header>
+
+<main>
+<section class="folio" aria-labelledby="problema">
+  <h2 id="problema">El problema</h2>
+  <div class="cuerpo">
+    <p>Una RCA tiene cientos de páginas. Las obligaciones no están en una lista: están repartidas en considerandos,
+      tablas y anexos, y a veces una va metida dentro de otra.</p>
+    <p>El caso típico es el reporte escondido en el indicador. El texto de la obligación no dice que hay que
+      informar a nadie, pero el indicador de cumplimiento pide un envío a la SMA. Quien lee solo la obligación,
+      no reporta.</p>
+    <p>En nuestra base, 22 de 336 obligaciones tienen un reporte escondido en el indicador.</p>
+  </div>
+</section>
+
+<section class="folio" aria-labelledby="entrega">
+  <h2 id="entrega">Qué entrega Hito Claro</h2>
+  <div class="cuerpo">
+    <p>Una matriz con cada obligación de la RCA leída completa. Por cada una:</p>
+    <dl class="campos">
+      <dt>Plazo</dt><dd>El hito o la fecha que la activa, con las palabras de la resolución.</dd>
+      <dt>Reporte</dt><dd>A quién se informa y cuándo, también cuando está dentro del indicador.</dd>
+      <dt>Evidencia</dt><dd>El documento que demuestra que se cumplió.</dd>
+      <dt>Página</dt><dd>Dónde está escrita, con enlace al PDF oficial.</dd>
+      <dt>Nivel</dt><dd>Rojo si tiene plazo fijo o reporte a la autoridad; amarillo si no tiene ninguno de los dos pero sí
+        una alerta, como un plazo vago o una evidencia que vence; verde si no tiene nada de eso.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="folio" aria-labelledby="ejemplo">
+  <h2 id="ejemplo">Un ejemplo real</h2>
+  <div class="cuerpo">
+    <article class="ficha" aria-label="Obligación 7.8 del Proyecto minero Comahue, nivel rojo">
+      <div class="ficha-cab">
+        <span><strong>Proyecto minero Comahue</strong>, considerando 7.8</span>
+        <span class="nota">Emisiones lumínicas. D.S. N° 43/2013 del MMA</span>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Qué hacer</span>
+        <blockquote>Las luminarias estarán certificadas por laboratorios acreditados por la Superintendencia de
+          Electricidad y Combustibles (SEC), previo a la instalación de éstas, cumpliendo con los límites de emisión.
+          Además, se verificará la correcta instalación de las fuentes emisoras, considerando los ángulos y los niveles
+          de luminancia.</blockquote>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Plazo</span>
+        <div><p class="literal">previo a la instalación de éstas</p></div>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Reporte</span>
+        <div>
+          <p class="literal"><span class="marcado">envío a la SMA</span></p>
+          <p class="anotacion">Reporte escondido en el indicador. El texto de la obligación no lo menciona.</p>
+        </div>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Evidencia</span>
+        <p class="literal">Copia de la certificación de cumplimiento de límites de emisión de la luminaria instalada […]</p>
+      </div>
+      <div class="fila">
+        <span class="rotulo">Nivel</span>
+        <p>Rojo: pide un reporte a la autoridad.</p>
+      </div>
+    </article>
+    <p class="nota" style="margin-top:12px">En serifa, las palabras de la resolución. En Archivo, las nuestras. Versión para firma
+      publicada por el SEA.</p>
+  </div>
+  <aside class="margen" aria-label="Página citada">
+    <div class="pag-margen">
+      <a class="pag" href="https://firma.sea.gob.cl/publicaciones/2023/03/28/1680036521_2158936078#page=33">pág. 33–34</a>
+      PDF oficial de la RCA en el SEA
+    </div>
+  </aside>
+</section>
+
+<section class="folio" aria-labelledby="cifras">
+  <h2 id="cifras">La base hoy</h2>
+  <div class="cuerpo">
+    <dl class="cifras">
+      <div><dt>RCA de proyectos mineros leídas completas</dt><dd>8</dd></div>
+      <div><dt>obligaciones con su cita y su página</dt><dd>336</dd></div>
+      <div><dt>en nivel rojo: plazo fijo o reporte a la autoridad</dt><dd>142</dd></div>
+      <div><dt>límites clave: capacidad, superficie, vida útil y tasa</dt><dd>67</dd></div>
+    </dl>
+    <p class="nota" style="margin-top:16px">Fuente: matriz de Hito Claro, 18/12/2026, construida desde los PDF publicados por el SEA.</p>
+    <p style="margin-top:24px">Lo que está en juego, para todo el sector: de 3.617 procesos sancionatorios de la SMA,
+      206 son de minería y suman 102.881 UTA en multas. En 94 de ellos el titular terminó o sigue con un programa de
+      cumplimiento aprobado, es decir, con compromisos nuevos que cumplir y demostrar.</p>
+    <p class="nota">Fuente: <a href="https://snifa.sma.gob.cl/">SNIFA, conjunto Sancionatorios</a>, actualizado al 17/12/2026.
+      Incluye áridos, como los cuenta la SMA. La SMA advierte que sus datos abiertos no han sido procesados ni verificados por ella.</p>
+  </div>
+</section>
+
+<section class="folio" aria-labelledby="metodo">
+  <h2 id="metodo">Cómo se hace</h2>
+  <div class="cuerpo">
+    <ol class="pasos">
+      <li><div><strong>Lectura completa.</strong> Se lee la RCA entera, página por página, sin resumir. También tablas y anexos.</div></li>
+      <li><div><strong>Cita literal.</strong> Cada obligación se copia con las palabras de la resolución y la página donde está.</div></li>
+      <li><div><strong>Verificación con programa.</strong> Un programa comprueba que ninguna obligación, plazo, reporte ni
+        monto quedó fuera de la matriz.</div></li>
+    </ol>
+    <p class="nota" style="margin-top:16px">Hito Claro muestra obligaciones con su fuente. No promete cumplimiento y no reemplaza
+      a la autoridad. La decisión es del titular.</p>
+  </div>
+</section>
+
+<section class="folio" aria-labelledby="estado">
+  <h2 id="estado">Estado</h2>
+  <div class="cuerpo estado">
+    <p>Piloto en preparación con una faena minera.</p>
+    <p class="nota">Las cifras de esta página cambian a medida que se agregan RCA a la base.</p>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <p>Hito Claro, 2026. Fuentes: RCA publicadas por el SEA y datos abiertos de la SMA.</p>
+</footer>
+
+</div>
+</body>
+</html>
